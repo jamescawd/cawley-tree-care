@@ -27,7 +27,7 @@ import { business } from '@/config/business';
 import { serviceAreas, countyLabel } from '@/config/areas';
 import { servicePages } from '@/config/servicePages';
 import { serviceById } from '@/config/services';
-import { isLiveLocation, type LocationPage } from '@/config/locationPages';
+import { isLiveLocation, liveTownHref, type LocationPage } from '@/config/locationPages';
 import { site as siteConfig } from '@/config/site';
 
 interface Props {
@@ -436,7 +436,23 @@ const imgWidths = (w: number) => [400, 640, 800, 960, 1280, 1600].filter((x) => 
         {page.nearby.groups.map((g) => (
           <li>
             <h3>{countyLabel(g.county)}</h3>
-            <p>{g.towns.join(', ')}</p>
+            <p>
+              {g.towns.map((town, i) => {
+                const href = liveTownHref(town);
+                return (
+                  <Fragment>
+                    {i > 0 && ', '}
+                    {href ? (
+                      <a href={href} class="loc-nearby__link">
+                        {town}
+                      </a>
+                    ) : (
+                      town
+                    )}
+                  </Fragment>
+                );
+              })}
+            </p>
           </li>
         ))}
       </ul>
@@ -1024,6 +1040,17 @@ const imgWidths = (w: number) => [400, 640, 800, 960, 1280, 1600].filter((x) => 
   }
 
   /* ---------- F. Nearby ---------- */
+  .loc-nearby__link {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--orange-500);
+    text-underline-offset: 0.2em;
+  }
+
+  .loc-nearby__link:hover {
+    color: var(--color-text);
+  }
+
   .loc-nearby__groups {
     display: grid;
     gap: 0 var(--space-l);
