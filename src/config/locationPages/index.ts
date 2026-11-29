@@ -10,6 +10,21 @@ import { longford } from './longford';
 import { tullamore } from './tullamore';
 import { ballinasloe } from './ballinasloe';
 import { galway } from './galway';
+import { ballymahon } from './ballymahon';
+import { clara } from './clara';
+import { castlerea } from './castlerea';
+import { strokestown } from './strokestown';
+import { loughrea } from './loughrea';
+import { athenry } from './athenry';
+import { edenderry } from './edenderry';
+import { kinnegad } from './kinnegad';
+import { castlepollard } from './castlepollard';
+import { edgeworthstown } from './edgeworthstown';
+import { tuam } from './tuam';
+import { ferbane } from './ferbane';
+import { banagher } from './banagher';
+import { granard } from './granard';
+import { rochfortbridge } from './rochfortbridge';
 import live from './live.json';
 
 export type { LocationPage } from './types';
@@ -27,12 +42,27 @@ export const locationPages: LocationPage[] = [
   tullamore,
   ballinasloe,
   galway,
+  ballymahon,
+  clara,
+  castlerea,
+  strokestown,
+  loughrea,
+  athenry,
+  edenderry,
+  kinnegad,
+  castlepollard,
+  edgeworthstown,
+  tuam,
+  ferbane,
+  banagher,
+  granard,
+  rochfortbridge,
 ];
 
 /**
  * A town page goes live (indexable, in the sitemap and footer) only once it
- * is listed in live.json. List a town there when it has at least one genuine
- * local job, photo or review; until then it is a preview-only draft.
+ * is listed in live.json; until then it is a preview-only draft. The owner
+ * decides when a town goes live (docs/LOCATION-PAGES.md).
  */
 export const isLiveLocation = (slug: string): boolean => (live as string[]).includes(slug);
 

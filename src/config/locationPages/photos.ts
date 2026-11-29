@@ -19,6 +19,12 @@ import tidyImg from '@/assets/images/work/garden-tidy-after-tree-removal.jpg';
 import dismantlingImg from '@/assets/images/work/sectional-dismantling-beside-building.jpg';
 import stackedImg from '@/assets/images/work/timber-stacked-after-dismantling.jpg';
 import coniferImg from '@/assets/images/work/conifer-hedge-trimmed-beside-lawn.jpg';
+import reducedImg from '@/assets/images/work/mature-tree-reduced-to-trunk.jpg';
+import hedgeLinesImg from '@/assets/images/work/conifer-hedge-cut-near-overhead-lines.jpg';
+import hedgeTallImg from '@/assets/images/work/conifer-hedge-before-trimming.jpg';
+import borderImg from '@/assets/images/work/border-cleared-and-gravelled.jpg';
+import grassImg from '@/assets/images/work/artificial-grass-family-garden-finished.jpg';
+import fenceImg from '@/assets/images/work/long-slatted-boundary-fence-finished.jpg';
 import wallImg from '@/assets/images/work/climber-in-mature-tree-by-stone-wall.jpg';
 
 export const climbing: Photo = {
@@ -112,4 +118,37 @@ export const wall: Photo = {
   alt: 'A climber high in a large mature tree beside a stone wall, with a ground worker below.',
   caption: 'Climbing a mature tree beside a stone wall',
   focus: '50% 35%',
+};
+export const reduced: Photo = {
+  src: reducedImg,
+  alt: 'A large tree reduced to its main trunk with rigging ropes in place and cut logs on the ground.',
+  caption: 'A large tree taken down in sections on ropes',
+  focus: '50% 40%',
+};
+export const hedgeLines: Photo = {
+  src: hedgeLinesImg,
+  alt: 'A worker on a tripod ladder cutting a tall conifer hedge beside a house, with an overhead line above and sheets laid to catch the clippings.',
+  caption: 'Sheets down to catch every clipping',
+};
+export const hedgeTall: Photo = {
+  src: hedgeTallImg,
+  alt: 'A tall conifer hedge running the length of a sunny lawn beside a house.',
+  caption: 'A tall conifer hedge along a lawn',
+};
+export const border: Photo = {
+  src: borderImg,
+  alt: 'A cleared strip beside a house finished with fresh gravel and a timber edge, next to a tall conifer hedge.',
+  caption: 'A cleared border finished with gravel',
+  focus: '50% 60%',
+};
+export const grass: Photo = {
+  src: grassImg,
+  alt: 'A family garden finished with an even, green artificial grass lawn running up to decking.',
+  caption: 'Artificial grass laid in a family garden',
+};
+export const fence: Photo = {
+  src: fenceImg,
+  alt: 'A long run of new dark slatted fence panels on concrete posts along a boundary.',
+  caption: 'A new boundary fence',
+  focus: '45% 55%',
 };

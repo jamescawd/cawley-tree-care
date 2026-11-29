@@ -37,3 +37,8 @@ job, photo or review (fill a `jobsDone` slot or set `proof.testimonial`).
 
 Each town file starts with research notes and their sources. The owner asked
 for no council content on town pages (Nov 2026).
+
+Owner decision (Nov 2026): a town page may go live before it has a local job,
+as long as it claims none. Its photos are the business's own, captioned
+without a location, and its empty `jobsDone` slots appear on preview links
+only; the live site hides the whole section until a real photo is added.
