@@ -289,6 +289,36 @@ test('before/after slots show "photo to come" frames until photos are added', as
   }
 });
 
+test('area lists link to live town pages, and never to drafts', async ({ page }) => {
+  // Nearby towns on a town page.
+  await page.goto('/tree-surgeon-tuam');
+  const nearby = page.locator('.loc-nearby');
+  await expect(nearby.getByRole('link', { name: 'Athenry', exact: true })).toHaveAttribute(
+    'href',
+    '/tree-surgeon-athenry',
+  );
+  // Dunmore has no page: plain text, not a link.
+  await expect(nearby.getByText(/Dunmore/)).toBeVisible();
+  await expect(nearby.getByRole('link', { name: 'Dunmore', exact: true })).toHaveCount(0);
+  // A draft town (Granard) is listed but not linked.
+  await page.goto('/tree-surgeon-edgeworthstown');
+  await expect(
+    page.locator('.loc-nearby').getByRole('link', { name: 'Granard', exact: true }),
+  ).toHaveCount(0);
+  // Homepage areas.
+  await page.goto('/');
+  const areas = page.locator('#areas');
+  await expect(areas.getByRole('link', { name: 'Athlone', exact: true })).toHaveAttribute(
+    'href',
+    '/tree-surgeon-athlone',
+  );
+  await expect(areas.getByRole('link', { name: 'Galway City', exact: true })).toHaveAttribute(
+    'href',
+    '/tree-surgeon-galway',
+  );
+  await expect(areas.getByRole('link', { name: 'Granard', exact: true })).toHaveCount(0);
+});
+
 test.describe('service pages', () => {
   test('every page has a unique title and description', async ({ page }) => {
     const titles = new Set<string>();

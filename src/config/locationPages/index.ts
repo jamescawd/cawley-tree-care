@@ -66,6 +66,15 @@ export const locationPages: LocationPage[] = [
  */
 export const isLiveLocation = (slug: string): boolean => (live as string[]).includes(slug);
 
+/**
+ * Link for a town name (as written in config/areas.ts) when it has a live
+ * page, so area lists link to town pages automatically as they go live.
+ */
+export const liveTownHref = (town: string): string | undefined => {
+  const page = locationPages.find((p) => p.town === town && isLiveLocation(p.slug));
+  return page ? `/${page.slug}` : undefined;
+};
+
 export const locationPage = (slug: string): LocationPage => {
   const page = locationPages.find((p) => p.slug === slug);
   if (!page) throw new Error(`Unknown location page "${slug}"`);

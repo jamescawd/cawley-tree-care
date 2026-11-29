@@ -1,10 +1,12 @@
 ---
 /**
  * Service areas as an editorial index: one row per county with a large
- * serif name and its towns. Data from config/areas.ts.
+ * serif name and its towns. Data from config/areas.ts. Towns with a live
+ * page link to it.
  */
 import { serviceAreas } from '@/config/areas';
 import { provided } from '@/lib/placeholder';
+import { liveTownHref } from '@/config/locationPages';
 
 const areas = serviceAreas.flatMap((a) => {
   const county = provided(a.county);
@@ -23,9 +25,20 @@ const areas = serviceAreas.flatMap((a) => {
         <span class="areas__co">Co.</span> {area.county}
       </h3>
       <ul class="areas__towns" role="list" aria-label={`Towns we serve in County ${area.county}`}>
-        {area.towns.map((town) => (
-          <li>{town}</li>
-        ))}
+        {area.towns.map((town) => {
+          const href = liveTownHref(town);
+          return (
+            <li>
+              {href ? (
+                <a href={href} class="areas__link">
+                  {town}
+                </a>
+              ) : (
+                town
+              )}
+            </li>
+          );
+        })}
       </ul>
     </li>
   ))}
@@ -82,6 +95,17 @@ const areas = serviceAreas.flatMap((a) => {
     content: '·';
     margin-inline: 0.65em;
     color: var(--color-accent-decorative);
+  }
+
+  .areas__link {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--orange-500);
+    text-underline-offset: 0.2em;
+  }
+
+  .areas__link:hover {
+    color: var(--color-text);
   }
 
   .areas__row:hover .areas__name {
